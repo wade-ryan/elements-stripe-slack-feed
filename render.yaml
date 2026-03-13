@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: elements-stripe-slack-feed
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    disk:
+      name: stripe-slack-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_VERSION
+        value: 24.13.1
+      - key: DATABASE_FILE
+        value: /var/data/stripe-slack-feed.sqlite
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: SLACK_WEBHOOK_URL
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
